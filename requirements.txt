@@ -1,0 +1,3 @@
+Pillow>=11
+# Opcional, para fotos de iPhone (.heic):
+# pillow-heif

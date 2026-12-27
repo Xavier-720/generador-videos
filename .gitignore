@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+fotos/
+salida/
+*.mp4
+node_modules/
+.hyperframes/
+renders/

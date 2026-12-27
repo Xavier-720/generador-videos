@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Banner de demostración: paleta y textos genéricos, reemplazables por los de tu marca. */
+      :root {
+        --fondo: #0d1033;
+        --tinta: #ffffff;
+        --acento: #ffb627;
+        --acento-2: #ff4f79;
+        --acento-3: #4f8bff;
+        --fuente: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--fondo);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: var(--fuente);
+        color: var(--tinta);
+      }
+      /* Manchas de color difusas del fondo */
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.55;
+      }
+      #blob-a { width: 900px; height: 900px; background: var(--acento-2); left: -200px; top: -300px; }
+      #blob-b { width: 800px; height: 800px; background: var(--acento-3); right: -250px; bottom: -350px; }
+      #blob-c { width: 500px; height: 500px; background: var(--acento); left: 900px; top: 600px; opacity: 0.35; }
+
+      /* Grilla sutil */
+      #grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+        background-size: 80px 80px;
+      }
+
+      #content {
+        position: absolute;
+        left: 160px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1100px;
+      }
+      #kicker {
+        display: inline-block;
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--acento);
+        margin-bottom: 28px;
+      }
+      #headline {
+        font-size: 128px;
+        line-height: 1.02;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+      #headline .line { display: block; overflow: hidden; padding-bottom: 12px; }
+      #headline .line span { display: inline-block; }
+      #headline .hl {
+        background: linear-gradient(90deg, var(--acento), var(--acento-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      #sub {
+        margin-top: 36px;
+        font-size: 42px;
+        font-weight: 400;
+        color: rgba(255,255,255,0.82);
+      }
+      #cta {
+        margin-top: 56px;
+        display: inline-flex;
+        align-items: center;
+        gap: 20px;
+        padding: 30px 60px;
+        border-radius: 999px;
+        background: var(--acento);
+        color: var(--fondo);
+        font-size: 40px;
+        font-weight: 800;
+        box-shadow: 0 20px 60px rgba(255,182,39,0.35);
+      }
+      #cta .arrow { display: inline-block; }
+
+      /* Insignia de descuento */
+      #badge {
+        position: absolute;
+        right: 220px;
+        top: 50%;
+        width: 460px;
+        height: 460px;
+        margin-top: -230px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, var(--acento-2), #b8124a);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 40px 120px rgba(255,79,121,0.45);
+      }
+      #badge .pct { font-size: 190px; font-weight: 900; line-height: 0.9; letter-spacing: -0.05em; }
+      #badge .off { font-size: 64px; font-weight: 800; letter-spacing: 0.2em; }
+      #ring {
+        position: absolute;
+        right: 180px;
+        top: 50%;
+        width: 540px;
+        height: 540px;
+        margin-top: -270px;
+        border-radius: 50%;
+        border: 4px dashed rgba(255,255,255,0.35);
+      }
+
+      #brand {
+        position: absolute;
+        left: 160px;
+        top: 80px;
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+      }
+      #brand .dot { color: var(--acento); }
+      #legal {
+        position: absolute;
+        left: 160px;
+        bottom: 70px;
+        font-size: 28px;
+        color: rgba(255,255,255,0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="8"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="bg" class="clip" data-start="0" data-duration="8" data-track-index="0">
+        <div id="blob-a" class="blob" data-layout-allow-overflow></div>
+        <div id="blob-b" class="blob" data-layout-allow-overflow></div>
+        <div id="blob-c" class="blob" data-layout-allow-overflow></div>
+        <div id="grid"></div>
+      </div>
+
+      <div id="brand" class="clip" data-start="0" data-duration="8" data-track-index="1">TU MARCA<span class="dot">.</span></div>
+
+      <div id="content" class="clip" data-start="0" data-duration="8" data-track-index="2">
+        <div id="kicker">Temporada de verano</div>
+        <h1 id="headline">
+          <span class="line"><span id="l1">Nuevos looks,</span></span>
+          <span class="line"><span id="l2" class="hl">nuevos precios.</span></span>
+        </h1>
+        <p id="sub">Envío gratis en todo el país · Hasta 6 cuotas sin interés</p>
+        <div id="cta">Comprá ahora <span class="arrow">→</span></div>
+      </div>
+
+      <div id="ring" class="clip" data-start="0" data-duration="8" data-track-index="3"></div>
+      <div id="badge" class="clip" data-start="0" data-duration="8" data-track-index="4">
+        <div class="pct">30%</div>
+        <div class="off">OFF</div>
+      </div>
+
+      <div id="legal" class="clip" data-start="0" data-duration="8" data-track-index="5">Banner de demostración · Textos y colores de ejemplo</div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Fondo: manchas que se desplazan lento durante todo el banner
+      tl.fromTo("#blob-a", { x: 0, y: 0 }, { x: 260, y: 140, duration: 8, ease: "sine.inOut" }, 0);
+      tl.fromTo("#blob-b", { x: 0, y: 0 }, { x: -220, y: -160, duration: 8, ease: "sine.inOut" }, 0);
+      tl.fromTo("#blob-c", { x: 0, scale: 1 }, { x: -420, scale: 1.4, duration: 8, ease: "sine.inOut" }, 0);
+      tl.fromTo("#grid", { opacity: 0.5 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 0);
+
+      // Marca
+      // La marca y el kicker ya están visibles en el primer frame (miniatura)
+      tl.fromTo("#brand", { scale: 1 }, { scale: 1.05, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.2);
+
+      // Texto principal
+      tl.fromTo("#kicker", { x: -30 }, { x: 0, duration: 0.8, ease: "power3.out" }, 0.2);
+      tl.fromTo("#l1", { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 0.7);
+      tl.fromTo("#l2", { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 0.9);
+      tl.fromTo("#sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 1.5);
+
+      // Insignia de descuento: entra con rebote
+      tl.fromTo("#badge", { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: 1, ease: "back.out(1.8)" }, 1.8);
+      tl.fromTo("#ring", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, 2.1);
+      tl.fromTo("#ring", { rotation: 0 }, { rotation: 120, duration: 5.9, ease: "none" }, 2.1);
+
+      // Botón: aparece y late dos veces
+      tl.fromTo("#cta", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(2)" }, 2.6);
+      tl.to("#cta", { scale: 1.07, duration: 0.3, ease: "power1.inOut", yoyo: true, repeat: 3 }, 4.0);
+      tl.fromTo(".arrow", { x: 0 }, { x: 14, duration: 0.3, ease: "power1.inOut", yoyo: true, repeat: 5 }, 4.0);
+      tl.to("#badge", { scale: 1.06, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 5.4);
+
+      tl.fromTo("#legal", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 3.0);
+
+      // Cierre: fundido a fondo para que el GIF haga loop limpio
+      tl.to(["#l1", "#l2", "#sub", "#cta", "#badge", "#ring", "#legal"], { opacity: 0, duration: 0.5, ease: "power2.in" }, 7.4);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
